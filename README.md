@@ -9,8 +9,20 @@ A place for scripts I made with AI for my own use. Anyone who wants to use them 
 
 As of 2026-12-30. See the `README.md` in each folder for details (in Japanese).
 
+- フォルダは目的ごとに1つです。名前は「対象-すること」の形です。続けて使うスクリプトは、同じフォルダに入れてあります。<br>There is one folder per purpose, named "subject-action". Scripts that are used one after another share a folder.
+- フォルダの直下にあるものが本線（おすすめ）です。`variants/` があるときは、特定の事情のために作った枝が入っています。どんなときに枝を使うかは、`README.md` の最初に書いてあります。迷ったら本線を使ってください。<br>The scripts directly inside each folder are the main, recommended version. A `variants/` folder, where present, holds versions made for special situations; the `README.md` starts by saying when to use them. When in doubt, use the main version.
+
+### Discord
+
 | フォルダ / Folder | 要約 / Summary |
 | :--- | :--- |
 | [`discord-fetch-since`](discord-fetch-since/) | Discordサーバーから、指定した日時より後に更新されたチャンネルとスレッドだけをJSONで取る。DiscordChatExporterとボットのトークンを使う。<br>Exports only the Discord channels and threads updated after a given time, as JSON. Uses DiscordChatExporter and a bot token. |
-| [`discord-lossless-md`](discord-lossless-md/) | DiscordChatExporterのログを、発言を1件も落とさずに軽いMarkdownにする。元のログとの照合、分割、追加分の合流もできる。<br>Turns DiscordChatExporter logs into compact Markdown without dropping a single message. Can also check the result against the original, split large logs, and merge later exports. |
-| [`discord-image-sort`](discord-image-sort/) | Discordのログから、画像や作品のファイルを数え、フォルダ別に写し、仕分ける。雑談の画像は、会話の流れをAIに読ませて選ぶ。<br>Counts, copies and sorts images and other attachments from Discord logs. For chat channels, an AI picks the original works by reading the surrounding conversation. |
+| [`discord-lossless-md`](discord-lossless-md/) | DiscordChatExporterのログを、発言を1件も落とさずに軽いMarkdownにする。元のログとの照合、分割、追加分の合流もできる。なりきりbotの多いサーバー向けの枝もある。<br>Turns DiscordChatExporter logs into compact Markdown without dropping a single message. Can also check the result against the original, split large logs, and merge later exports. Includes a variant for servers with many roleplay-bot messages. |
+| [`discord-image-sort`](discord-image-sort/) | 雑談に混ざった画像から、参加者のオリジナルの作品を、会話を読んだAIに選ばせる。前後の下ごしらえと仕分けをスクリプトで行う。画像を数える、フォルダ別に写す道具もある。<br>Has an AI pick out members' original works from the images in chat channels by reading the surrounding conversation. The scripts prepare the text for the AI and sort the images by its answers. Also includes tools that count images and copy them into folders. |
+
+### Wiki
+
+| フォルダ / Folder | 要約 / Summary |
+| :--- | :--- |
+| [`wiki-seesaa-to-md`](wiki-seesaa-to-md/) | Seesaa Wikiのページのソースを、飾りだけを外してMarkdownにする。<br>Turns Seesaa Wiki page source into Markdown, removing only the decoration. |
+| [`wiki-pukiwiki-to-md`](wiki-pukiwiki-to-md/) | PukiWikiのバックアップを、ページ名と階層を元に戻して、まとめてMarkdownにする。<br>Converts a whole PukiWiki backup into Markdown, restoring page names and hierarchy. |

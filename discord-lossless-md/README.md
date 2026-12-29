@@ -2,6 +2,20 @@
 
 DiscordChatExporter が書き出したログを、発言を1件も落とさず、本文を原文のまま残して、軽いMarkdownにする道具です。サーバーは限定しません。ログの取得には [`discord-fetch-since`](../discord-fetch-since/) を使えます。
 
+## どちらを使うか
+
+**迷ったら、このフォルダの直下にあるもの（本線）を使ってください。** `variants/` は、特定の事情があるサーバーのために作った枝です。
+
+| サーバーの様子 | 使うもの |
+| :--- | :--- |
+| ふつうのサーバー、または、まだ様子が分からない | **本線**：`lossless_md.py` |
+| なりきりbot（Tupperboxなど）を通した発言が多く、誰がどのキャラで話したかを見分けたい | 枝：[`variants/roleplay-bots`](variants/roleplay-bots/) |
+| 意味のないbotの発言が多く、AIに読ませる前に減らしたい | 枝：[`variants/roleplay-bots`](variants/roleplay-bots/) の `roleplay_light_md.py` |
+
+本線には、元のログと1件ずつ照合する道具（`verify_lossless.py`）があります。枝の出力は形が違うので、この照合は使えません。
+
+## 本線の使い方
+
 ```
 python -X utf8 lossless_md.py --input <JSONのフォルダ> --output <出力先>
 python -X utf8 verify_lossless.py --input <JSONのフォルダ> --output <出力先>
