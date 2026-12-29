@@ -13,3 +13,4 @@ As of 2026-12-30. See the `README.md` in each folder for details (in Japanese).
 | :--- | :--- |
 | [`discord-fetch-since`](discord-fetch-since/) | Discordサーバーから、指定した日時より後に更新されたチャンネルとスレッドだけをJSONで取る。DiscordChatExporterとボットのトークンを使う。<br>Exports only the Discord channels and threads updated after a given time, as JSON. Uses DiscordChatExporter and a bot token. |
 | [`discord-lossless-md`](discord-lossless-md/) | DiscordChatExporterのログを、発言を1件も落とさずに軽いMarkdownにする。元のログとの照合、分割、追加分の合流もできる。<br>Turns DiscordChatExporter logs into compact Markdown without dropping a single message. Can also check the result against the original, split large logs, and merge later exports. |
+| [`discord-image-sort`](discord-image-sort/) | Discordのログから、画像や作品のファイルを数え、フォルダ別に写し、仕分ける。雑談の画像は、会話の流れをAIに読ませて選ぶ。<br>Counts, copies and sorts images and other attachments from Discord logs. For chat channels, an AI picks the original works by reading the surrounding conversation. |
