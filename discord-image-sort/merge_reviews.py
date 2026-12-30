@@ -34,12 +34,17 @@ def main():
         v_img = Counter()
         cat_pick = Counter()
         cat_excl = Counter()
+        missing_reviews = 0
         for r in recs:
             mid = str(r["msg_id"])
-            rev = reviews.get(mid, {"verdict": "CHECK", "category": "未分類", "reason": "判定漏れ"})
-            verdict = rev["verdict"]
-            cat = rev["category"]
-            reason = rev["reason"]
+            rev = reviews.get(mid)
+            if rev is None:
+                missing_reviews += 1
+                verdict, cat, reason = "CHECK", "未分類", "判定漏れ"
+            else:
+                verdict = str(rev.get("verdict") or "CHECK").strip().upper()
+                cat = str(rev.get("category") or "未分類")
+                reason = str(rev.get("reason") or "")
             n_img = len(r["files"])
             v_msg[verdict] += 1
             v_img[verdict] += n_img
@@ -62,6 +67,7 @@ def main():
         summary[ch_label] = {
             "messages": len(recs),
             "images": sum(v_img.values()),
+            "missing_reviews": missing_reviews,
             "verdict_msgs": dict(v_msg),
             "verdict_imgs": dict(v_img),
             "pick_categories_imgs": dict(cat_pick.most_common()),

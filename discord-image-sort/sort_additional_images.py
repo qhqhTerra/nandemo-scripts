@@ -67,9 +67,9 @@ def main():
             if is_reviewed:
                 rev = reviews.get(mid)
                 if rev:
-                    verdict = rev["verdict"]
-                    rcat = sanitize(rev["category"] or "その他", max_len=30)
-                    reason = rev["reason"]
+                    verdict = (rev.get("verdict") or "CHECK").strip().upper()
+                    rcat = sanitize(rev.get("category") or "その他", max_len=30)
+                    reason = rev.get("reason") or ""
                 else:
                     verdict = "NEW_POST"
                     rcat = "判定表にない投稿"
@@ -77,10 +77,10 @@ def main():
 
                 if verdict == "PICK":
                     out_dir = reviewed_root / "picked" / rcat
-                elif verdict in ("CHECK", "NEW_POST"):
-                    out_dir = reviewed_root / "check_needed"
-                else:
+                elif verdict == "EXCLUDE":
                     out_dir = reviewed_root / "excluded"
+                else:
+                    out_dir = reviewed_root / "check_needed"
             else:
                 verdict = "NOT_REVIEWED"
                 rcat = cat_name

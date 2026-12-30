@@ -61,7 +61,7 @@ Do not skip any msg_id.
 python extract_contexts.py --input <JSONのフォルダ> --channel <チャンネルID>=<ラベル> --output contexts
 ```
 
-`contexts/<ラベル>_part1.txt` などを、上の指示と一緒にAIに読ませます。答えのJSONの部分を `reviews/` に保存します。次に、答えをまとめ、画像を分けます。
+`contexts/<ラベル>_part1.txt` などを、上の指示と一緒にAIに読ませます。答えのJSONの部分を `reviews/` に保存します（チャンクごとに複数のJSONファイルに分けて置いてかまいません。まとめて読み込まれます）。次に、答えをまとめ、画像を分けます。
 
 ```
 python merge_reviews.py --contexts contexts --reviews reviews --output review.csv
@@ -76,7 +76,7 @@ python sort_additional_images.py --base <フォルダ> --review-csv review.csv -
 python organize_works.py --base <フォルダ>
 ```
 
-画像ごと書き出した `_media` フォルダには、作品のほかにアイコンや絵文字も、分かりにくい名前で混ざります。そこから添付ファイルだけを拾い、`works/<カテゴリ>/<チャンネル>/日時_投稿者_発言ID_元の名前` に写します。作品だけが投稿されるチャンネルなら、AIに選ばせる必要はありません。
+画像ごと書き出した `_media` フォルダには、作品のほかにアイコンや絵文字も、分かりにくい名前で混ざります。そこから添付ファイルだけを拾い、`works/<カテゴリ>/<チャンネル>/日時_投稿者_発言ID_元の名前` に写します。作品だけが投稿されるチャンネルなら、AIに選ばせる必要はありません。なお、`organize_works.py` は画像以外の添付ファイル（PDF・動画・音声など）も対象にします（ほかの3本は画像拡張子のみ対象です）。
 
 ### 3. どこに画像が多いかを調べる（AIは使わない）
 
@@ -96,7 +96,7 @@ python stats_by_group.py <JSONのフォルダ> [<フォルダ> ...]
 DiscordChatExporter.Cli export -c <チャンネルID> -f Json --media --reuse-media --media-dir "<フォルダ>/_media" -o "<フォルダ>/json/"
 ```
 
-画像の付いた発言だけでよければ、`--filter "has:image"` を足します。
+画像の付いた発言だけでよければ `--filter "has:image"` を、フォーラムやスレッドも含めるなら `--include-threads All` を足します。WindowsのPowerShellでは `-o` の末尾を `\` にすると引用符の解釈で失敗するため、上のように末尾は `/` にしてください。
 
 ## 注意
 

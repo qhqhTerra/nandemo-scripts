@@ -34,11 +34,14 @@ def main():
         for p in root.rglob("*.json"):
             if p.name == "_manifest.json":
                 continue
-            for cid in targets:
-                if f"[{cid}]" in p.name:
-                    data = json.loads(p.read_text(encoding="utf-8"))
-                    for m in data.get("messages", []):
-                        channel_msgs[cid][str(m["id"])] = m
+            try:
+                data = json.loads(p.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            cid = str(data.get("channel", {}).get("id", ""))
+            if cid in targets:
+                for m in data.get("messages", []):
+                    channel_msgs[cid][str(m["id"])] = m
 
     for cid, label in targets.items():
         msgs = sorted(channel_msgs[cid].values(), key=lambda m: (m.get("timestamp", ""), int(m["id"])))
