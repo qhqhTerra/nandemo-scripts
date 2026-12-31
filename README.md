@@ -5,9 +5,9 @@ A place for scripts I made with AI for my own use. Anyone who wants to use them 
 
 ## 主なツール / Main tools
 
-2026-12-30時点。くわしい使い方は、それぞれのフォルダの `README.md` にあります。
+2026-12-31時点。くわしい使い方は、それぞれのフォルダの `README.md` にあります。
 
-As of 2026-12-30. See the `README.md` in each folder for details (in Japanese).
+As of 2026-12-31. See the `README.md` in each folder for details (in Japanese).
 
 - フォルダは目的ごとに1つです。名前は「対象-すること」の形です。続けて使うスクリプトは、同じフォルダに入れてあります。<br>There is one folder per purpose, named "subject-action". Scripts that are used one after another share a folder.
 - フォルダの直下にあるものが本線（おすすめ）です。`variants/` があるときは、特定の事情のために作った枝が入っています。どんなときに枝を使うかは、`README.md` の最初に書いてあります。迷ったら本線を使ってください。<br>The scripts directly inside each folder are the main, recommended version. A `variants/` folder, where present, holds versions made for special situations; the `README.md` starts by saying when to use them. When in doubt, use the main version.
@@ -26,3 +26,9 @@ As of 2026-12-30. See the `README.md` in each folder for details (in Japanese).
 | :--- | :--- |
 | [`wiki-seesaa-to-md`](wiki-seesaa-to-md/) | Seesaa Wikiのページのソースを、飾りだけを外してMarkdownにする。<br>Turns Seesaa Wiki page source into Markdown, removing only the decoration. |
 | [`wiki-pukiwiki-to-md`](wiki-pukiwiki-to-md/) | PukiWikiのバックアップを、ページ名と階層を元に戻して、まとめてMarkdownにする。<br>Converts a whole PukiWiki backup into Markdown, restoring page names and hierarchy. |
+
+### 地図 / Maps
+
+| フォルダ / Folder | 要約 / Summary |
+| :--- | :--- |
+| [`map-area-measure`](map-area-measure/) | 色で塗り分けた世界地図（正距円筒図法）の画像から、国や地域や大陸の面積を出す。国境線の太さによるずれの目安も出る。地図に書かれた番号や国名を、AIに読ませるための一覧の画像も作れる。<br>Measures the areas of countries, regions and continents from a flat-coloured world map image (equirectangular projection), with an estimate of the uncertainty caused by border lines. Can also make contact sheets of the labels on a map for an AI to read. |
